@@ -3,14 +3,14 @@
 Odborná prax na Ústave robotiky a kybernetiky FEI STU v Bratislave – materiály k predmetu Hlboké neurónové siete.
 Autor: Bc. Patrik Marcinek, vedúci: Ing. Slavomír Kajan, PhD.
 
-Notebooky ukazujú, ako klasifikovať a detegovať povrchové defekty tromi prístupmi: konvolučnou neurónovou sieťou (CNN), autoenkóderom a metódou FCDD. Každý notebook obsahuje vysvetlenie postupu a tabuľku parametrov – čo robia a v akom rozsahu má zmysel ich meniť.
+Notebooky ukazujú, ako klasifikovať a detegovať povrchové defekty tromi prístupmi: konvolučnou neurónovou sieťou (CNN), autoenkóderom a metódou FCDD. Každý notebook obsahuje vysvetlenie postupu a tabuľku parametrov – čo robia a v akom rozsahu sa bežne používajú.
 
 | notebook | metóda | stav |
 |---|---|---|
-| `01_cnn.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/01_cnn.ipynb) | CNN s transferovým učením, 5 predtrénovaných sietí na výber, Grad-CAM | hotové |
-| `02_autoenkoder.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/02_autoenkoder.ipynb) | konvolučný autoenkóder na datasete CASTING (učí sa iba na bezchybných vzorkách), skóre anomálie, prah, mapy chyby | hotové |
-| `03_fcdd.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/03_fcdd.ipynb) | FCDD (Fully Convolutional Data Description) na datasete CASTING – mapa anomálie, skutočné alebo syntetické anomálie pri učení, 6 predtrénovaných sietí na výber | hotové |
-| `04_porovnanie.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/04_porovnanie.ipynb) | porovnanie všetkých troch metód na CASTING-u (aj s výsledkami P. Palčeka) a backbonov CNN na všetkých datasetoch – nič netrénuje, iba načíta uložené výsledky | hotové |
+| `01_cnn.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/01_cnn.ipynb) | CNN s transferovým učením, 5 predtrénovaných sietí na výber, Grad-CAM
+| `02_autoenkoder.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/02_autoenkoder.ipynb) | konvolučný autoenkóder na datasete CASTING (učí sa iba na bezchybných vzorkách), skóre anomálie, prah, mapy chyby
+| `03_fcdd.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/03_fcdd.ipynb) | FCDD (Fully Convolutional Data Description) na datasete CASTING – mapa anomálie, skutočné alebo syntetické anomálie pri učení, 6 predtrénovaných sietí na výber
+| `04_porovnanie.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/04_porovnanie.ipynb) | porovnanie všetkých troch metód na CASTING-u (aj s výsledkami P. Palčeka) a backbonov CNN na všetkých datasetoch – nič netrénuje, iba načíta uložené výsledky
 
 ## Datasety
 
@@ -26,7 +26,7 @@ Stiahnu sa automaticky z Kaggle pri prvom spustení notebooku (do priečinka `da
 
 ### Google Colab (bez inštalácie)
 1. Klikni na tlačidlo **Open in Colab** pri notebooku v tabuľke vyššie (alebo na [colab.research.google.com](https://colab.research.google.com) v záložke **GitHub** zadaj `patrikm03/OP_Marcinek`).
-2. **Runtime → Change runtime type → T4 GPU.**
+2. **Runtime → Change runtime type → T4 GPU.** (mal by to byť default)
 3. V bunke *Nastavenia* uprav parametre (pri CNN napr. `DATASET` a `BACKBONE`), potom **Runtime → Run all.**
 
 Chýbajúce balíky sa doinštalujú samé. Súbory v Colabe sú dočasné, preto sa výsledky na konci automaticky stiahnu ako `vysledky.zip`.
@@ -72,7 +72,7 @@ Na gite je iba kód. Výsledky (`vysledky/`, `*.zip`) sú v `.gitignore` a dajú
    - tabuľky a grafy sa uložia do `vysledky/porovnanie/`.
 5. **Dokumentácia** – tabuľky a grafy zo `04_porovnanie` a obrázky z jednotlivých behov (priebehy trénovania, kontingenčné matice, Grad-CAM, mapy chyby a mapy anomálie).
 
-## Doterajšie výsledky – CNN na datasete NEU
+## Príklad výsledkov – CNN na datasete NEU
 
 Testovacia množina 360 snímok, rovnaké nastavenie pre všetky siete (seed 42), MacBook Air M4.
 
