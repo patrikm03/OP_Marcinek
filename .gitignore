@@ -1,9 +1,8 @@
 # dáta a výsledky – veľké, dajú sa kedykoľvek vygenerovať znova
 data.nosync/
-vysledky/
-vysledky_cnn_*/
+vysledky*/
 *.keras
-vysledky.zip
+*.zip
 
 # git dáta uložené mimo synchronizácie iCloudu
 .git.nosync/
