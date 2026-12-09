@@ -1,0 +1,60 @@
+# Detekcia defektov – porovnanie metód hlbokého učenia
+
+Odborná prax na Ústave robotiky a kybernetiky FEI STU v Bratislave – materiály k predmetu Hlboké neurónové siete.
+Autor: Bc. Patrik Marcinek, vedúci: Ing. Slavomír Kajan, PhD.
+
+Notebooky ukazujú, ako klasifikovať a detegovať povrchové defekty tromi prístupmi: konvolučnou neurónovou sieťou (CNN), autoenkóderom a metódou FCDD. Každý notebook obsahuje vysvetlenie postupu a tabuľku parametrov – čo robia a v akom rozsahu má zmysel ich meniť.
+
+| notebook | metóda | stav |
+|---|---|---|
+| `01_cnn.ipynb` | CNN s transferovým učením, 5 predtrénovaných sietí na výber, Grad-CAM | hotové |
+| `02_autoenkoder.ipynb` | autoenkóder (učí sa iba na bezchybných vzorkách) | pripravuje sa |
+| `03_fcdd.ipynb` | FCDD (Fully Convolutional Data Description) | pripravuje sa |
+
+## Datasety
+
+Stiahnu sa automaticky z Kaggle pri prvom spustení notebooku (do priečinka `data.nosync/`), netreba nič sťahovať ručne.
+
+| `DATASET` | obsah |
+|---|---|
+| `NEU` | [NEU Surface Defect Database](https://www.kaggle.com/datasets/kaustubhdikshit/neu-surface-defect-database) – 1 800 snímok, 6 typov defektov oceľového pásu |
+| `GC10` | [GC10-DET](https://www.kaggle.com/datasets/alex000kim/gc10det) – 2 300 snímok oceľového plechu, 3 563 defektov z 10 tried s rámčekmi |
+| `CASTING` | [Casting product images](https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product) – odliatky obežných kolies, triedy `ok_front` a `def_front` |
+
+## Spustenie
+
+### Google Colab (bez inštalácie)
+1. Otvor [colab.research.google.com](https://colab.research.google.com), záložka **GitHub**, zadaj adresu tohto repozitára a vyber notebook.
+2. **Runtime → Change runtime type → T4 GPU.**
+3. V bunke *Nastavenia* zvoľ `DATASET` a `BACKBONE`, potom **Runtime → Run all.**
+
+Chýbajúce balíky sa doinštalujú samé. Súbory v Colabe sú dočasné, preto sa výsledky na konci automaticky stiahnu ako `vysledky.zip`.
+
+### Na vlastnom počítači
+Potrebný je Python 3.11 alebo 3.12.
+
+```bash
+python3.12 -m venv ~/venvs/op            # Windows: py -3.12 -m venv %USERPROFILE%\venvs\op
+source ~/venvs/op/bin/activate           # Windows: %USERPROFILE%\venvs\op\Scripts\activate
+pip install -r requirements.txt
+jupyter lab
+```
+
+- **Mac s Apple Silicon** – GPU cez `tensorflow-metal` (TensorFlow 2.18.1).
+- **Windows s NVIDIA GPU** – TensorFlow používa GPU len vo WSL2 (`pip install "tensorflow[and-cuda]"`), priamo vo Windows beží na CPU.
+- **Linux s NVIDIA GPU** – `pip install -r requirements.txt` nainštaluje TensorFlow s podporou CUDA.
+
+Výsledky každého behu sa ukladajú do `vysledky/cnn/<dataset>/<backbone>/` (model, metriky, grafy, Grad-CAM) a posledná bunka notebooku ich porovná v tabuľke.
+
+## Doterajšie výsledky – CNN na datasete NEU
+
+Testovacia množina 360 snímok, rovnaké nastavenie pre všetky siete (seed 42), MacBook Air M4.
+
+| backbone | presnosť | chybne zaradené | parametre | trénovanie |
+|---|---|---|---|---|
+| ResNet50 | 99,72 % | 1 | 23,6 mil. | 5,6 min |
+| MobileNetV2 | 99,44 % | 2 | 2,3 mil. | 3,4 min |
+| EfficientNetV2B0 | 98,89 % | 4 | 5,9 mil. | 2,7 min |
+| MobileNetV3Large | 98,33 % | 6 | 3,0 mil. | 2,1 min |
+
+Rozdiely medzi sieťami sú na NEU len niekoľko snímok, čo je porovnateľné s vplyvom náhody (iný seed). Väčšina chýb pripadá na slabo kontrastné inklúzie, ktoré zle zaraďujú viaceré siete.

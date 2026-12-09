@@ -1,0 +1,23 @@
+# dáta a výsledky – veľké, dajú sa kedykoľvek vygenerovať znova
+data.nosync/
+vysledky/
+vysledky_cnn_*/
+*.keras
+vysledky.zip
+
+# git dáta uložené mimo synchronizácie iCloudu
+.git.nosync/
+*.nosync
+
+# podklady (zadanie, práce iných autorov) a pracovné dokumenty
+*.pdf
+*.docx
+~$*
+
+# stará verzia notebooku
+cnn_neu.ipynb
+
+# systém a Jupyter
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
