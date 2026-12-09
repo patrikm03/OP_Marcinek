@@ -8,7 +8,7 @@ Notebooky ukazujú, ako klasifikovať a detegovať povrchové defekty tromi prí
 | notebook | metóda | stav |
 |---|---|---|
 | `01_cnn.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/01_cnn.ipynb) | CNN s transferovým učením, 5 predtrénovaných sietí na výber, Grad-CAM | hotové |
-| `02_autoenkoder.ipynb` | autoenkóder (učí sa iba na bezchybných vzorkách) | pripravuje sa |
+| `02_autoenkoder.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/02_autoenkoder.ipynb) | konvolučný autoenkóder na datasete CASTING (učí sa iba na bezchybných vzorkách), skóre anomálie, prah, mapy chyby | hotové |
 | `03_fcdd.ipynb` | FCDD (Fully Convolutional Data Description) | pripravuje sa |
 
 ## Datasety
@@ -26,7 +26,7 @@ Stiahnu sa automaticky z Kaggle pri prvom spustení notebooku (do priečinka `da
 ### Google Colab (bez inštalácie)
 1. Klikni na tlačidlo **Open in Colab** pri notebooku v tabuľke vyššie (alebo na [colab.research.google.com](https://colab.research.google.com) v záložke **GitHub** zadaj `patrikm03/OP_Marcinek`).
 2. **Runtime → Change runtime type → T4 GPU.**
-3. V bunke *Nastavenia* zvoľ `DATASET` a `BACKBONE`, potom **Runtime → Run all.**
+3. V bunke *Nastavenia* uprav parametre (pri CNN napr. `DATASET` a `BACKBONE`), potom **Runtime → Run all.**
 
 Chýbajúce balíky sa doinštalujú samé. Súbory v Colabe sú dočasné, preto sa výsledky na konci automaticky stiahnu ako `vysledky.zip`.
 
@@ -44,7 +44,7 @@ jupyter lab
 - **Windows s NVIDIA GPU** – TensorFlow používa GPU len vo WSL2 (`pip install "tensorflow[and-cuda]"`), priamo vo Windows beží na CPU.
 - **Linux s NVIDIA GPU** – `pip install -r requirements.txt` nainštaluje TensorFlow s podporou CUDA.
 
-Výsledky každého behu sa ukladajú do `vysledky/cnn/<dataset>/<backbone>/` (model, metriky, grafy, Grad-CAM) a posledná bunka notebooku ich porovná v tabuľke.
+Výsledky sa ukladajú do priečinka `vysledky/` – pri CNN do `vysledky/cnn/<dataset>/<backbone>/` (model, metriky, grafy, Grad-CAM), pri autoenkóderi do `vysledky/autoenkoder/casting/<beh>/` (model a pre každé vyhodnotenie podpriečinok s metrikami a grafmi). Posledná bunka každého notebooku porovná všetky doterajšie behy v tabuľke.
 
 ## Doterajšie výsledky – CNN na datasete NEU
 
