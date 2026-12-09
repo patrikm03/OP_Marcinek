@@ -63,7 +63,7 @@ Na gite je iba kód. Výsledky (`vysledky/`, `*.zip`) sú v `.gitignore` a dajú
    - bez nového trénovania: `SCORE = "max"` alebo `THRESHOLD = "percentil"` – spusti bunku *Nastavenia* a potom postupne bunky v častiach 7 až 10,
    - voliteľne nový tréning: `LOSS = "ssim"`, `IMG_SIZE = 256`, iný `LATENT_DIM`.
 3. **`03_fcdd.ipynb` – FCDD (CASTING)**
-   - predvolené nastavenie – 150 skutočných defektov pri učení (ako P. Palček),
+   - predvolené nastavenie – 150 skutočných defektov pri učení,
    - `TRAIN_DEFECTS = 0.01` – 30 defektov,
    - `ANOMALIES = "synteticke"` – žiadny skutočný defekt, iba umelé škvrny.
 4. **`04_porovnanie.ipynb` – porovnanie všetkých metód**
@@ -72,15 +72,32 @@ Na gite je iba kód. Výsledky (`vysledky/`, `*.zip`) sú v `.gitignore` a dajú
    - tabuľky a grafy sa uložia do `vysledky/porovnanie/`.
 5. **Dokumentácia** – tabuľky a grafy zo `04_porovnanie` a obrázky z jednotlivých behov (priebehy trénovania, kontingenčné matice, Grad-CAM, mapy chyby a mapy anomálie).
 
-## Príklad výsledkov – CNN na datasete NEU
+## Výsledky
 
-Testovacia množina 360 snímok, rovnaké nastavenie pre všetky siete (seed 42), MacBook Air M4.
+Behy s predvoleným nastavením notebookov (seed 42). Prebehli v Google Colabe (GPU Tesla T4) a na MacBooku Air M4, preto časy trénovania nie sú medzi prostrediami priamo porovnateľné.
+
+### CASTING – porovnanie metód
+
+Testovacia množina 715 snímok (262 OK, 453 defektov).
+
+| metóda | model | označené defekty pri učení | presnosť | F1 (defekt) | AUROC | prehliadnuté defekty | falošné poplachy | trénovanie |
+|---|---|---|---|---|---|---|---|---|
+| CNN | ResNet18 | 3 006 | 99,72 % | 0,9978 | – | 2 | 0 | 4,6 min (Colab) |
+| autoenkóder | latentný priestor 128, MSE | 0 | 98,74 % | 0,9900 | 0,9991 | 8 | 1 | 2,3 min (Colab) |
+| FCDD | VGG16, 150 skutočných defektov | 150 | 99,30 % | 0,9945 | 0,9966 | 3 | 2 | 6,0 min (Mac) |
+
+CNN sa učí na tisícoch označených defektov, autoenkóder bez jediného defektu a FCDD so 150 – a všetky tri robia na testovacej množine len jednotky chýb. Všetky vedia ukázať aj to, kde na snímke je defekt: CNN cez Grad-CAM, autoenkóder cez mapu chyby rekonštrukcie a FCDD priamo cez mapu anomálie.
+
+### CNN – porovnanie backbonov na datasete NEU
+
+Testovacia množina 360 snímok (6 tried defektov).
 
 | backbone | presnosť | chybne zaradené | parametre | trénovanie |
 |---|---|---|---|---|
-| ResNet50 | 99,72 % | 1 | 23,6 mil. | 5,6 min |
-| MobileNetV2 | 99,44 % | 2 | 2,3 mil. | 3,4 min |
-| EfficientNetV2B0 | 98,89 % | 4 | 5,9 mil. | 2,7 min |
-| MobileNetV3Large | 98,33 % | 6 | 3,0 mil. | 2,1 min |
+| MobileNetV3Large | 100 % (Colab) / 98,33 % (Mac) | 0 / 6 | 3,0 mil. | 1,4 min (Colab) / 2,1 min (Mac) |
+| ResNet50 | 99,72 % | 1 | 23,6 mil. | 5,6 min (Mac) |
+| MobileNetV2 | 99,44 % | 2 | 2,3 mil. | 3,4 min (Mac) |
+| ResNet18 | 99,17 % | 3 | 11,2 mil. | 1,3 min (Colab) |
+| EfficientNetV2B0 | 98,89 % | 4 | 5,9 mil. | 2,7 min (Mac) |
 
-Rozdiely medzi sieťami sú na NEU len niekoľko snímok, čo je porovnateľné s vplyvom náhody (iný seed). Väčšina chýb pripadá na slabo kontrastné inklúzie, ktoré zle zaraďujú viaceré siete.
+Rozdiely medzi sieťami sú len niekoľko snímok, čo je porovnateľné s vplyvom náhody. MobileNetV3Large s rovnakým nastavením aj seedom dosiahol v Colabe 100 % a na Macu 98,33 % – iná verzia TensorFlow a iný hardvér stačia na rozdiel niekoľkých snímok. Väčšina chýb pripadá na slabo kontrastné inklúzie, ktoré zle zaraďujú viaceré siete.
