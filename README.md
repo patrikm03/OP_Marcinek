@@ -47,6 +47,31 @@ jupyter lab
 
 Výsledky sa ukladajú do priečinka `vysledky/` – pri CNN do `vysledky/cnn/<dataset>/<backbone>/` (model, metriky, grafy, Grad-CAM), pri autoenkóderi a FCDD do `vysledky/autoenkoder/casting/<beh>/` a `vysledky/fcdd/casting/<beh>/` (model a pre každé vyhodnotenie podpriečinok s metrikami a grafmi). Posledná bunka každého notebooku porovná všetky doterajšie behy v tabuľke. Notebook `04_porovnanie.ipynb` spojí výsledky všetkých metód – výsledky z Colabu (`vysledky.zip`) stačí skopírovať vedľa notebookov, netreba ich rozbaľovať.
 
+## Postup od nuly – ako získať všetky výsledky
+
+Na gite je iba kód. Výsledky (`vysledky/`, `*.zip`) sú v `.gitignore` a dajú sa kedykoľvek vygenerovať znova.
+
+0. **Príprava.** Notebooky spusti v Colabe alebo si priprav prostredie podľa časti [Spustenie](#spustenie) (lokálne najprv `git clone https://github.com/patrikm03/OP_Marcinek.git`). Všetky behy rob na jednom prostredí, ideálne v Colabe – inak sa nedajú porovnávať časy trénovania a výsledky sa medzi Macom a Colabom mierne líšia.
+   - V každom notebooku meníš **iba bunku *Nastavenia*** a potom dáš **Run all**. Jeden beh = jedna kombinácia nastavení.
+   - V Colabe sa na konci behu stiahne `vysledky.zip` so všetkými behmi z danej relácie. Zipy si odkladaj do jedného priečinka (ak sa prehliadač spýta na viacnásobné sťahovanie, povoľ ho).
+1. **`01_cnn.ipynb` – CNN (učenie s učiteľom)**
+   - `NEU`: všetkých 5 backbonov – porovnanie sietí (v Colabe asi 1,5 min na beh),
+   - `GC10`: aspoň 1–2 backbony – ťažší dataset, prvý beh si navyše vyreže výrezy okolo defektov,
+   - `CASTING`: aspoň 1 backbone (napr. `ResNet18`, asi 4,5 min) – referencia pre porovnanie s autoenkóderom a FCDD.
+2. **`02_autoenkoder.ipynb` – autoenkóder (CASTING, učenie bez defektov)**
+   - predvolené nastavenie (2–4 min),
+   - bez nového trénovania: `SCORE = "max"` alebo `THRESHOLD = "percentil"` – spusti bunku *Nastavenia* a potom postupne bunky v častiach 7 až 10,
+   - voliteľne nový tréning: `LOSS = "ssim"`, `IMG_SIZE = 256`, iný `LATENT_DIM`.
+3. **`03_fcdd.ipynb` – FCDD (CASTING)**
+   - predvolené nastavenie – 150 skutočných defektov pri učení (ako P. Palček),
+   - `TRAIN_DEFECTS = 0.01` – 30 defektov,
+   - `ANOMALIES = "synteticke"` – žiadny skutočný defekt, iba umelé škvrny.
+4. **`04_porovnanie.ipynb` – porovnanie všetkých metód**
+   - lokálne: zipy z Colabu skopíruj vedľa notebookov (nerozbaľovať) a daj **Run all**; behy v priečinku `vysledky/` načíta tiež,
+   - v Colabe: notebook si zipy vypýta na nahranie a na konci stiahne `porovnanie.zip`,
+   - tabuľky a grafy sa uložia do `vysledky/porovnanie/`.
+5. **Dokumentácia** – tabuľky a grafy zo `04_porovnanie` a obrázky z jednotlivých behov (priebehy trénovania, kontingenčné matice, Grad-CAM, mapy chyby a mapy anomálie).
+
 ## Doterajšie výsledky – CNN na datasete NEU
 
 Testovacia množina 360 snímok, rovnaké nastavenie pre všetky siete (seed 42), MacBook Air M4.
