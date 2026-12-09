@@ -7,10 +7,10 @@ Notebooky ukazujú, ako klasifikovať a detegovať povrchové defekty tromi prí
 
 | notebook | metóda
 |---|---|
-| `01_cnn.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/01_cnn.ipynb) | CNN s transferovým učením, 5 predtrénovaných sietí na výber, Grad-CAM
+| `01_cnn.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/01_cnn.ipynb) | CNN s transfer learningom, 5 predtrénovaných sietí na výber, Grad-CAM
 | `02_autoenkoder.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/02_autoenkoder.ipynb) | konvolučný autoenkóder na datasete CASTING (učí sa iba na bezchybných vzorkách), skóre anomálie, prah, mapy chyby
 | `03_fcdd.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/03_fcdd.ipynb) | FCDD (Fully Convolutional Data Description) na datasete CASTING – mapa anomálie, skutočné alebo syntetické anomálie pri učení, 6 predtrénovaných sietí na výber
-| `04_porovnanie.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/04_porovnanie.ipynb) | porovnanie všetkých troch metód na CASTING-u (aj s výsledkami P. Palčeka) a backbonov CNN na všetkých datasetoch – nič netrénuje, iba načíta uložené výsledky
+| `04_porovnanie.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/04_porovnanie.ipynb) | porovnanie všetkých troch metód na CASTINGu a backbonov CNN na všetkých datasetoch – nič netrénuje, iba načíta uložené výsledky
 
 ## Datasety
 
