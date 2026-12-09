@@ -9,7 +9,7 @@ Notebooky ukazujú, ako klasifikovať a detegovať povrchové defekty tromi prí
 |---|---|---|
 | `01_cnn.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/01_cnn.ipynb) | CNN s transferovým učením, 5 predtrénovaných sietí na výber, Grad-CAM | hotové |
 | `02_autoenkoder.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/02_autoenkoder.ipynb) | konvolučný autoenkóder na datasete CASTING (učí sa iba na bezchybných vzorkách), skóre anomálie, prah, mapy chyby | hotové |
-| `03_fcdd.ipynb` | FCDD (Fully Convolutional Data Description) | pripravuje sa |
+| `03_fcdd.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/03_fcdd.ipynb) | FCDD (Fully Convolutional Data Description) na datasete CASTING – mapa anomálie, skutočné alebo syntetické anomálie pri učení, 6 predtrénovaných sietí na výber | hotové |
 
 ## Datasety
 
@@ -44,7 +44,7 @@ jupyter lab
 - **Windows s NVIDIA GPU** – TensorFlow používa GPU len vo WSL2 (`pip install "tensorflow[and-cuda]"`), priamo vo Windows beží na CPU.
 - **Linux s NVIDIA GPU** – `pip install -r requirements.txt` nainštaluje TensorFlow s podporou CUDA.
 
-Výsledky sa ukladajú do priečinka `vysledky/` – pri CNN do `vysledky/cnn/<dataset>/<backbone>/` (model, metriky, grafy, Grad-CAM), pri autoenkóderi do `vysledky/autoenkoder/casting/<beh>/` (model a pre každé vyhodnotenie podpriečinok s metrikami a grafmi). Posledná bunka každého notebooku porovná všetky doterajšie behy v tabuľke.
+Výsledky sa ukladajú do priečinka `vysledky/` – pri CNN do `vysledky/cnn/<dataset>/<backbone>/` (model, metriky, grafy, Grad-CAM), pri autoenkóderi a FCDD do `vysledky/autoenkoder/casting/<beh>/` a `vysledky/fcdd/casting/<beh>/` (model a pre každé vyhodnotenie podpriečinok s metrikami a grafmi). Posledná bunka každého notebooku porovná všetky doterajšie behy v tabuľke.
 
 ## Doterajšie výsledky – CNN na datasete NEU
 
