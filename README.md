@@ -7,7 +7,7 @@ Notebooky ukazujú, ako klasifikovať a detegovať povrchové defekty tromi prí
 
 | notebook | metóda | stav |
 |---|---|---|
-| `01_cnn.ipynb` | CNN s transferovým učením, 5 predtrénovaných sietí na výber, Grad-CAM | hotové |
+| `01_cnn.ipynb` [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patrikm03/OP_Marcinek/blob/main/01_cnn.ipynb) | CNN s transferovým učením, 5 predtrénovaných sietí na výber, Grad-CAM | hotové |
 | `02_autoenkoder.ipynb` | autoenkóder (učí sa iba na bezchybných vzorkách) | pripravuje sa |
 | `03_fcdd.ipynb` | FCDD (Fully Convolutional Data Description) | pripravuje sa |
 
@@ -24,7 +24,7 @@ Stiahnu sa automaticky z Kaggle pri prvom spustení notebooku (do priečinka `da
 ## Spustenie
 
 ### Google Colab (bez inštalácie)
-1. Otvor [colab.research.google.com](https://colab.research.google.com), záložka **GitHub**, zadaj adresu tohto repozitára a vyber notebook.
+1. Klikni na tlačidlo **Open in Colab** pri notebooku v tabuľke vyššie (alebo na [colab.research.google.com](https://colab.research.google.com) v záložke **GitHub** zadaj `patrikm03/OP_Marcinek`).
 2. **Runtime → Change runtime type → T4 GPU.**
 3. V bunke *Nastavenia* zvoľ `DATASET` a `BACKBONE`, potom **Runtime → Run all.**
 
