@@ -45,6 +45,16 @@ jupyter lab
 - **Windows s NVIDIA GPU** – TensorFlow používa GPU len vo WSL2 (`pip install "tensorflow[and-cuda]"`), priamo vo Windows beží na CPU.
 - **Linux s NVIDIA GPU** – `pip install -r requirements.txt` nainštaluje TensorFlow s podporou CUDA.
 
+### Z príkazového riadka (bez úpravy notebooku)
+Notebook sa dá spustiť aj s inými nastaveniami bez prepisovania bunky *Nastavenia*. Skript `spusti.py` (cez [papermill](https://papermill.readthedocs.io)) vloží zadané hodnoty hneď za ňu a ostatné nechá predvolené:
+
+```bash
+python spusti.py 03_fcdd ANOMALIES=synteticke
+python spusti.py 01_cnn DATASET=GC10 BACKBONE=ResNet18
+```
+
+Vykonaný notebook aj s výstupmi sa uloží do `vysledky/notebooky/`. Všetky behy použité vo výsledkoch spustí naraz `sh vsetky_behy.sh` – na Macu najlepšie `caffeinate -i sh vsetky_behy.sh`, aby počítač počas behu nezaspal.
+
 Výsledky sa ukladajú do priečinka `vysledky/` – pri CNN do `vysledky/cnn/<dataset>/<backbone>/` (model, metriky, grafy, Grad-CAM), pri autoenkóderi a FCDD do `vysledky/autoenkoder/casting/<beh>/` a `vysledky/fcdd/casting/<beh>/` (model a pre každé vyhodnotenie podpriečinok s metrikami a grafmi). Posledná bunka každého notebooku porovná všetky doterajšie behy v tabuľke. Notebook `04_porovnanie.ipynb` spojí výsledky všetkých metód – výsledky z Colabu (`vysledky.zip`) stačí skopírovať vedľa notebookov, netreba ich rozbaľovať.
 
 ## Postup od nuly – ako získať všetky výsledky
