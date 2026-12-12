@@ -22,6 +22,8 @@ Stiahnu sa automaticky z Kaggle pri prvom spustení notebooku (do priečinka `da
 | `GC10` | [GC10-DET](https://www.kaggle.com/datasets/alex000kim/gc10det) – 2 300 snímok oceľového plechu, 3 563 defektov z 10 tried s rámčekmi |
 | `CASTING` | [Casting product images](https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product) – odliatky obežných kolies, triedy `ok_front` a `def_front` |
 
+Autoenkóder a FCDD potrebujú na učenie bezchybné snímky, preto bežia iba na datasete CASTING – NEU a GC10 obsahujú len snímky s defektmi (nemajú triedu OK). CNN beží na všetkých troch.
+
 ## Spustenie
 
 ### Google Colab (bez inštalácie)
