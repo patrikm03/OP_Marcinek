@@ -1,0 +1,8 @@
+dataset,beh,vyhodnotenie,anomálie,skutočných defektov,AUROC,presnosť,vyvážená presnosť,recall (defekt),špecificita,F1 (defekt),epoch,tréning [s]
+CASTING,VGG16_img224_s16_skutocne5,mean_kalibracia,skutocne,150,0.9993,0.9916,0.9918,0.9912,0.9924,0.9934,11,39
+CASTING,VGG16_img224_s8_skutocne5_max,max_kalibracia,skutocne,150,0.9986,0.9818,0.9848,0.9735,0.9962,0.9855,7,26
+CASTING,VGG16_img224_s8_skutocne1,mean_kalibracia,skutocne,30,0.9982,0.9874,0.9868,0.989,0.9847,0.9901,8,9
+CASTING,VGG16_img224_s8_skutocne5,mean_kalibracia,skutocne,150,0.9981,0.9944,0.9948,0.9934,0.9962,0.9956,7,6
+CASTING,ResNet18_img224_s8_skutocne5,mean_kalibracia,skutocne,150,0.9978,0.9888,0.9888,0.989,0.9885,0.9912,20,17
+CASTING,VGG16_img224_s8_obe5,mean_kalibracia,obe,150,0.9953,0.9832,0.9868,0.9735,1.0,0.9866,7,27
+CASTING,VGG16_img224_s8_synteticke,mean_kalibracia,synteticke,0,0.7507,0.6755,0.7117,0.5762,0.8473,0.6923,6,24

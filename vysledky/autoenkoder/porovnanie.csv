@@ -1,0 +1,8 @@
+dataset,beh,vyhodnotenie,AUROC,presnosť,vyvážená presnosť,recall (defekt),špecificita,F1 (defekt),epoch,tréning [s]
+CASTING,ae_img128_lat128_ssim,mean_kalibracia,0.9995,0.9888,0.9904,0.9845,0.9962,0.9911,100,48
+CASTING,ae_img256_lat128_mse,mean_kalibracia,0.9991,0.9972,0.997,0.9978,0.9962,0.9978,61,76
+CASTING,ae_img128_lat128_mse,mean_kalibracia,0.999,0.9916,0.9926,0.989,0.9962,0.9933,68,53
+CASTING,ae_img128_lat128_mse_percentil,mean_percentil99,0.9989,0.8462,0.8778,0.7594,0.9962,0.8622,55,28
+CASTING,ae_img128_lat32_mse,mean_kalibracia,0.9988,0.9972,0.9962,1.0,0.9924,0.9978,75,54
+CASTING,ae_img128_lat512_mse,mean_kalibracia,0.9986,0.9874,0.9893,0.9823,0.9962,0.99,65,57
+CASTING,ae_img128_lat128_mse_max,max_kalibracia,0.9983,0.9916,0.9918,0.9912,0.9924,0.9934,77,36

@@ -1,0 +1,65 @@
+{
+  "dataset": "CASTING",
+  "method": "autoenkoder",
+  "run": "ae_img128_lat128_ssim",
+  "run_tag": "",
+  "eval": "mean_kalibracia",
+  "counts": {
+    "train_ok": 2587,
+    "calib_ok": 288,
+    "calib_def": 752,
+    "test_ok": 262,
+    "test_def": 453
+  },
+  "config": {
+    "img_size": 128,
+    "latent_dim": 128,
+    "base_filters": 32,
+    "epochs_max": 100,
+    "batch": 32,
+    "lr": 0.001,
+    "loss": "ssim",
+    "patience": 8,
+    "aug_flip": true,
+    "val_fraction": 0.1,
+    "calib_defects": 0.2,
+    "seed": 42,
+    "score": "mean",
+    "threshold_method": "kalibracia",
+    "percentile": 99
+  },
+  "epochs": 100,
+  "time_train_s": 47.8,
+  "params": 4989057,
+  "threshold": 0.0016956479521468282,
+  "threshold_used": "kalibracia",
+  "calib_balanced_acc": 0.9768026004728132,
+  "auroc": 0.9995,
+  "accuracy": 0.9888,
+  "balanced_accuracy": 0.9904,
+  "precision": 0.9978,
+  "recall": 0.9845,
+  "f1": 0.9911,
+  "specificity": 0.9962,
+  "confusion_matrix": [
+    [
+      261,
+      1
+    ],
+    [
+      7,
+      446
+    ]
+  ],
+  "infer_ms_per_img": 1.55,
+  "hw": {
+    "chip": "Intel(R) Core(TM) Ultra 7 265K",
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "tensorflow": "2.22.0",
+    "gpu": [
+      "NVIDIA GeForce RTX 4080 SUPER"
+    ],
+    "colab": false
+  }
+}

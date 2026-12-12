@@ -1,0 +1,195 @@
+{
+  "dataset": "NEU",
+  "backbone": "MobileNetV2",
+  "run_tag": "",
+  "classes": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled-in_scale",
+    "scratches"
+  ],
+  "train": 1152,
+  "val": 288,
+  "test": 360,
+  "split_counts": {
+    "test": {
+      "crazing": 60,
+      "inclusion": 60,
+      "patches": 60,
+      "pitted_surface": 60,
+      "rolled-in_scale": 60,
+      "scratches": 60
+    },
+    "train": {
+      "crazing": 240,
+      "inclusion": 240,
+      "patches": 240,
+      "pitted_surface": 240,
+      "rolled-in_scale": 240,
+      "scratches": 240
+    }
+  },
+  "class_weight": {
+    "crazing": 1.0,
+    "inclusion": 1.0,
+    "patches": 1.0,
+    "pitted_surface": 1.0,
+    "rolled-in_scale": 1.0,
+    "scratches": 1.0
+  },
+  "config": {
+    "img_size": 224,
+    "batch": 32,
+    "epochs_head": 8,
+    "epochs_ft": 12,
+    "lr_head": 0.001,
+    "lr_ft": 0.0001,
+    "ft_layers": 40,
+    "dropout": 0.3,
+    "patience": 4,
+    "aug_flip": true,
+    "aug_rotation": 0.05,
+    "aug_contrast": 0.1,
+    "class_weights": true,
+    "seed": 42,
+    "optimizer": "Adam",
+    "crop_margin": null,
+    "crop_min": null
+  },
+  "backbone_layers": 154,
+  "preprocessing": {
+    "scale": 0.00784313725490196,
+    "offset": -1.0
+  },
+  "epochs_phase1": 8,
+  "epochs_total": 15,
+  "time_phase1_s": 9.7,
+  "time_phase2_s": 9.3,
+  "params_total": 2265670,
+  "params_trainable_ft": 1671046,
+  "accuracy": 0.9972,
+  "f1_macro": 0.9972,
+  "infer_ms_per_img": 2.38,
+  "classification_report": {
+    "crazing": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "inclusion": {
+      "precision": 1.0,
+      "recall": 0.9833333333333333,
+      "f1-score": 0.9915966386554622,
+      "support": 60.0
+    },
+    "patches": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "pitted_surface": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "rolled-in_scale": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "scratches": {
+      "precision": 0.9836065573770492,
+      "recall": 1.0,
+      "f1-score": 0.9917355371900827,
+      "support": 60.0
+    },
+    "accuracy": 0.9972222222222222,
+    "macro avg": {
+      "precision": 0.9972677595628415,
+      "recall": 0.9972222222222222,
+      "f1-score": 0.9972220293075909,
+      "support": 360.0
+    },
+    "weighted avg": {
+      "precision": 0.9972677595628414,
+      "recall": 0.9972222222222222,
+      "f1-score": 0.9972220293075909,
+      "support": 360.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      60,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      59,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      60,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      60,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      60,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      60
+    ]
+  ],
+  "misclassified": [
+    {
+      "subor": "inclusion_283.jpg",
+      "skutocna": "inclusion",
+      "predikovana": "scratches",
+      "istota_pred": 0.5348,
+      "p_skutocna": 0.4556
+    }
+  ],
+  "hw": {
+    "chip": "Intel(R) Core(TM) Ultra 7 265K",
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "tensorflow": "2.22.0",
+    "gpu": [
+      "NVIDIA GeForce RTX 4080 SUPER"
+    ],
+    "colab": false
+  }
+}

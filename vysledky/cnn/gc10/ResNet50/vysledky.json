@@ -1,0 +1,857 @@
+{
+  "dataset": "GC10",
+  "backbone": "ResNet50",
+  "run_tag": "",
+  "classes": [
+    "crease",
+    "crescent_gap",
+    "inclusion",
+    "oil_spot",
+    "punching_hole",
+    "rolled_pit",
+    "silk_spot",
+    "waist_folding",
+    "water_spot",
+    "welding_line"
+  ],
+  "train": 2280,
+  "val": 570,
+  "test": 713,
+  "split_counts": {
+    "test": {
+      "crease": 15,
+      "crescent_gap": 53,
+      "inclusion": 69,
+      "oil_spot": 114,
+      "punching_hole": 66,
+      "rolled_pit": 17,
+      "silk_spot": 177,
+      "waist_folding": 28,
+      "water_spot": 71,
+      "welding_line": 103
+    },
+    "train": {
+      "crease": 59,
+      "crescent_gap": 212,
+      "inclusion": 278,
+      "oil_spot": 455,
+      "punching_hole": 263,
+      "rolled_pit": 68,
+      "silk_spot": 707,
+      "waist_folding": 115,
+      "water_spot": 283,
+      "welding_line": 410
+    }
+  },
+  "class_weight": {
+    "crease": 4.8511,
+    "crescent_gap": 1.3412,
+    "inclusion": 1.027,
+    "oil_spot": 0.6264,
+    "punching_hole": 1.0806,
+    "rolled_pit": 4.1455,
+    "silk_spot": 0.4035,
+    "waist_folding": 2.4783,
+    "water_spot": 1.0088,
+    "welding_line": 0.6951
+  },
+  "config": {
+    "img_size": 224,
+    "batch": 32,
+    "epochs_head": 8,
+    "epochs_ft": 12,
+    "lr_head": 0.001,
+    "lr_ft": 0.0001,
+    "ft_layers": 40,
+    "dropout": 0.3,
+    "patience": 4,
+    "aug_flip": true,
+    "aug_rotation": 0.05,
+    "aug_contrast": 0.1,
+    "class_weights": true,
+    "seed": 42,
+    "optimizer": "Adam",
+    "crop_margin": 0.15,
+    "crop_min": 64
+  },
+  "backbone_layers": 175,
+  "preprocessing": {
+    "flip_channels": true,
+    "offset": [
+      -103.939,
+      -116.779,
+      -123.68
+    ]
+  },
+  "epochs_phase1": 8,
+  "epochs_total": 17,
+  "time_phase1_s": 30.2,
+  "time_phase2_s": 39.9,
+  "params_total": 23608202,
+  "params_trainable_ft": 15827210,
+  "accuracy": 0.8892,
+  "f1_macro": 0.8244,
+  "infer_ms_per_img": 2.71,
+  "classification_report": {
+    "crease": {
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1-score": 0.6,
+      "support": 15.0
+    },
+    "crescent_gap": {
+      "precision": 1.0,
+      "recall": 0.9056603773584906,
+      "f1-score": 0.9504950495049505,
+      "support": 53.0
+    },
+    "inclusion": {
+      "precision": 0.8157894736842105,
+      "recall": 0.8985507246376812,
+      "f1-score": 0.8551724137931035,
+      "support": 69.0
+    },
+    "oil_spot": {
+      "precision": 0.8666666666666667,
+      "recall": 0.9122807017543859,
+      "f1-score": 0.8888888888888888,
+      "support": 114.0
+    },
+    "punching_hole": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 66.0
+    },
+    "rolled_pit": {
+      "precision": 0.5,
+      "recall": 0.29411764705882354,
+      "f1-score": 0.37037037037037035,
+      "support": 17.0
+    },
+    "silk_spot": {
+      "precision": 0.9032258064516129,
+      "recall": 0.9491525423728814,
+      "f1-score": 0.9256198347107438,
+      "support": 177.0
+    },
+    "waist_folding": {
+      "precision": 1.0,
+      "recall": 0.9642857142857143,
+      "f1-score": 0.9818181818181818,
+      "support": 28.0
+    },
+    "water_spot": {
+      "precision": 0.9038461538461539,
+      "recall": 0.6619718309859155,
+      "f1-score": 0.7642276422764228,
+      "support": 71.0
+    },
+    "welding_line": {
+      "precision": 0.8672566371681416,
+      "recall": 0.9514563106796117,
+      "f1-score": 0.9074074074074074,
+      "support": 103.0
+    },
+    "accuracy": 0.8892005610098177,
+    "macro avg": {
+      "precision": 0.8456784737816786,
+      "recall": 0.8137475849133505,
+      "f1-score": 0.8243999788770069,
+      "support": 713.0
+    },
+    "weighted avg": {
+      "precision": 0.8877432706557384,
+      "recall": 0.8892005610098177,
+      "f1-score": 0.8850792555461652,
+      "support": 713.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      9,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      48,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    [
+      0,
+      0,
+      62,
+      4,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      7,
+      104,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      66,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      5,
+      0,
+      5,
+      1,
+      0,
+      2,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      168,
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      27,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      4,
+      4,
+      0,
+      0,
+      12,
+      0,
+      47,
+      2
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      98
+    ]
+  ],
+  "misclassified": [
+    {
+      "subor": "img_01_425006200_00448_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.7343,
+      "p_skutocna": 0.2122
+    },
+    {
+      "subor": "img_01_425006200_00448_1.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.5947,
+      "p_skutocna": 0.3119
+    },
+    {
+      "subor": "img_01_425243600_01071_1.jpg",
+      "skutocna": "silk_spot",
+      "predikovana": "water_spot",
+      "istota_pred": 0.7746,
+      "p_skutocna": 0.2189
+    },
+    {
+      "subor": "img_01_429539000_00002_0.jpg",
+      "skutocna": "crease",
+      "predikovana": "welding_line",
+      "istota_pred": 0.8021,
+      "p_skutocna": 0.1471
+    },
+    {
+      "subor": "img_01_4402117100_00006_0.jpg",
+      "skutocna": "crease",
+      "predikovana": "inclusion",
+      "istota_pred": 0.4844,
+      "p_skutocna": 0.119
+    },
+    {
+      "subor": "img_01_4402270500_00004_1.jpg",
+      "skutocna": "crease",
+      "predikovana": "welding_line",
+      "istota_pred": 0.7068,
+      "p_skutocna": 0.0851
+    },
+    {
+      "subor": "img_02_3402576500_00001_2.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "welding_line",
+      "istota_pred": 0.5257,
+      "p_skutocna": 0.0302
+    },
+    {
+      "subor": "img_02_3402617400_01103_1.jpg",
+      "skutocna": "crescent_gap",
+      "predikovana": "welding_line",
+      "istota_pred": 0.9336,
+      "p_skutocna": 0.0622
+    },
+    {
+      "subor": "img_02_3402617500_00787_1.jpg",
+      "skutocna": "crescent_gap",
+      "predikovana": "welding_line",
+      "istota_pred": 0.6522,
+      "p_skutocna": 0.3446
+    },
+    {
+      "subor": "img_02_3436813700_00273_1.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.6988,
+      "p_skutocna": 0.2034
+    },
+    {
+      "subor": "img_02_3436813700_00274_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.6048,
+      "p_skutocna": 0.3947
+    },
+    {
+      "subor": "img_02_3436816100_00148_0.jpg",
+      "skutocna": "inclusion",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.9153,
+      "p_skutocna": 0.0489
+    },
+    {
+      "subor": "img_02_425501900_00018_0.jpg",
+      "skutocna": "welding_line",
+      "predikovana": "inclusion",
+      "istota_pred": 0.6413,
+      "p_skutocna": 0.1199
+    },
+    {
+      "subor": "img_02_425501900_00018_1.jpg",
+      "skutocna": "oil_spot",
+      "predikovana": "inclusion",
+      "istota_pred": 0.7876,
+      "p_skutocna": 0.0144
+    },
+    {
+      "subor": "img_02_425502300_00338_0.jpg",
+      "skutocna": "inclusion",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.7264,
+      "p_skutocna": 0.2191
+    },
+    {
+      "subor": "img_02_425507200_01510_0.jpg",
+      "skutocna": "oil_spot",
+      "predikovana": "inclusion",
+      "istota_pred": 0.5728,
+      "p_skutocna": 0.3834
+    },
+    {
+      "subor": "img_02_425507200_01515_0.jpg",
+      "skutocna": "oil_spot",
+      "predikovana": "inclusion",
+      "istota_pred": 0.5646,
+      "p_skutocna": 0.4109
+    },
+    {
+      "subor": "img_02_425613700_00758_0.jpg",
+      "skutocna": "crease",
+      "predikovana": "welding_line",
+      "istota_pred": 0.9181,
+      "p_skutocna": 0.0132
+    },
+    {
+      "subor": "img_02_425616200_00030_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "inclusion",
+      "istota_pred": 0.5235,
+      "p_skutocna": 0.0692
+    },
+    {
+      "subor": "img_02_425616200_00030_1.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.9174,
+      "p_skutocna": 0.0051
+    },
+    {
+      "subor": "img_02_425616200_00030_2.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.708,
+      "p_skutocna": 0.0461
+    },
+    {
+      "subor": "img_02_425646200_00634_0.jpg",
+      "skutocna": "inclusion",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.5658,
+      "p_skutocna": 0.4239
+    },
+    {
+      "subor": "img_02_425646200_00634_1.jpg",
+      "skutocna": "inclusion",
+      "predikovana": "rolled_pit",
+      "istota_pred": 0.4398,
+      "p_skutocna": 0.099
+    },
+    {
+      "subor": "img_02_427146700_00002_1.jpg",
+      "skutocna": "rolled_pit",
+      "predikovana": "crease",
+      "istota_pred": 0.5815,
+      "p_skutocna": 0.0224
+    },
+    {
+      "subor": "img_02_427146700_00002_2.jpg",
+      "skutocna": "rolled_pit",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.5155,
+      "p_skutocna": 0.0783
+    },
+    {
+      "subor": "img_02_436183700_00098_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "inclusion",
+      "istota_pred": 0.9158,
+      "p_skutocna": 0.0093
+    },
+    {
+      "subor": "img_02_4402785600_00004_0.jpg",
+      "skutocna": "rolled_pit",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.4679,
+      "p_skutocna": 0.4075
+    },
+    {
+      "subor": "img_02_4402785600_00004_1.jpg",
+      "skutocna": "rolled_pit",
+      "predikovana": "crease",
+      "istota_pred": 0.7076,
+      "p_skutocna": 0.1228
+    },
+    {
+      "subor": "img_02_4402852400_00774_1.jpg",
+      "skutocna": "silk_spot",
+      "predikovana": "welding_line",
+      "istota_pred": 0.9543,
+      "p_skutocna": 0.0453
+    },
+    {
+      "subor": "img_02_4406562900_00698_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.9779,
+      "p_skutocna": 0.0017
+    },
+    {
+      "subor": "img_02_4406772100_00443_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.3859,
+      "p_skutocna": 0.3355
+    },
+    {
+      "subor": "img_03_3403393800_01156_2.jpg",
+      "skutocna": "crescent_gap",
+      "predikovana": "welding_line",
+      "istota_pred": 0.5425,
+      "p_skutocna": 0.4559
+    },
+    {
+      "subor": "img_03_3403394000_01158_1.jpg",
+      "skutocna": "welding_line",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.5547,
+      "p_skutocna": 0.4452
+    },
+    {
+      "subor": "img_03_425390700_00020_0.jpg",
+      "skutocna": "rolled_pit",
+      "predikovana": "water_spot",
+      "istota_pred": 0.8298,
+      "p_skutocna": 0.0135
+    },
+    {
+      "subor": "img_03_425390700_00020_1.jpg",
+      "skutocna": "rolled_pit",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.8695,
+      "p_skutocna": 0.0024
+    },
+    {
+      "subor": "img_03_425503100_00022_1.jpg",
+      "skutocna": "silk_spot",
+      "predikovana": "inclusion",
+      "istota_pred": 0.4137,
+      "p_skutocna": 0.3181
+    },
+    {
+      "subor": "img_03_425644200_00680_1.jpg",
+      "skutocna": "silk_spot",
+      "predikovana": "welding_line",
+      "istota_pred": 0.5414,
+      "p_skutocna": 0.171
+    },
+    {
+      "subor": "img_03_425644600_00001_3.jpg",
+      "skutocna": "silk_spot",
+      "predikovana": "welding_line",
+      "istota_pred": 0.853,
+      "p_skutocna": 0.1468
+    },
+    {
+      "subor": "img_03_4402724500_01242_2.jpg",
+      "skutocna": "rolled_pit",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.8104,
+      "p_skutocna": 0.1838
+    },
+    {
+      "subor": "img_03_4402724500_01242_4.jpg",
+      "skutocna": "rolled_pit",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.6264,
+      "p_skutocna": 0.3598
+    },
+    {
+      "subor": "img_03_4402724500_01242_5.jpg",
+      "skutocna": "rolled_pit",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.504,
+      "p_skutocna": 0.4568
+    },
+    {
+      "subor": "img_03_4403715000_00003_0.jpg",
+      "skutocna": "rolled_pit",
+      "predikovana": "welding_line",
+      "istota_pred": 0.7203,
+      "p_skutocna": 0.1207
+    },
+    {
+      "subor": "img_03_4406783500_00009_0.jpg",
+      "skutocna": "crease",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.3901,
+      "p_skutocna": 0.2654
+    },
+    {
+      "subor": "img_03_4406783500_00009_1.jpg",
+      "skutocna": "crease",
+      "predikovana": "rolled_pit",
+      "istota_pred": 0.2727,
+      "p_skutocna": 0.2105
+    },
+    {
+      "subor": "img_03_SIS001559_00006_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "crease",
+      "istota_pred": 0.428,
+      "p_skutocna": 0.0076
+    },
+    {
+      "subor": "img_03_SIS001559_00006_1.jpg",
+      "skutocna": "inclusion",
+      "predikovana": "rolled_pit",
+      "istota_pred": 0.9231,
+      "p_skutocna": 0.003
+    },
+    {
+      "subor": "img_04_425392100_00022_0.jpg",
+      "skutocna": "inclusion",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.5456,
+      "p_skutocna": 0.4398
+    },
+    {
+      "subor": "img_04_431854700_00657_1.jpg",
+      "skutocna": "silk_spot",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.411,
+      "p_skutocna": 0.3353
+    },
+    {
+      "subor": "img_04_436163100_00006_1.jpg",
+      "skutocna": "oil_spot",
+      "predikovana": "rolled_pit",
+      "istota_pred": 0.7816,
+      "p_skutocna": 0.1194
+    },
+    {
+      "subor": "img_04_436163100_00006_3.jpg",
+      "skutocna": "oil_spot",
+      "predikovana": "water_spot",
+      "istota_pred": 0.3348,
+      "p_skutocna": 0.1308
+    },
+    {
+      "subor": "img_04_436163100_00006_5.jpg",
+      "skutocna": "oil_spot",
+      "predikovana": "rolled_pit",
+      "istota_pred": 0.6919,
+      "p_skutocna": 0.2023
+    },
+    {
+      "subor": "img_04_436163100_00033_1.jpg",
+      "skutocna": "silk_spot",
+      "predikovana": "oil_spot",
+      "istota_pred": 0.5333,
+      "p_skutocna": 0.2357
+    },
+    {
+      "subor": "img_04_4405001100_00859_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.8051,
+      "p_skutocna": 0.0323
+    },
+    {
+      "subor": "img_06_3403403700_00805_1.jpg",
+      "skutocna": "welding_line",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.9747,
+      "p_skutocna": 0.0252
+    },
+    {
+      "subor": "img_06_3403404000_00927_1.jpg",
+      "skutocna": "silk_spot",
+      "predikovana": "crease",
+      "istota_pred": 0.4906,
+      "p_skutocna": 0.0046
+    },
+    {
+      "subor": "img_06_425505100_00052_1.jpg",
+      "skutocna": "rolled_pit",
+      "predikovana": "water_spot",
+      "istota_pred": 0.6446,
+      "p_skutocna": 0.0217
+    },
+    {
+      "subor": "img_06_425506300_01034_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "inclusion",
+      "istota_pred": 0.9405,
+      "p_skutocna": 0.0117
+    },
+    {
+      "subor": "img_06_425637900_00899_1.jpg",
+      "skutocna": "silk_spot",
+      "predikovana": "welding_line",
+      "istota_pred": 0.8264,
+      "p_skutocna": 0.1733
+    },
+    {
+      "subor": "img_06_425644300_00598_1.jpg",
+      "skutocna": "welding_line",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.5965,
+      "p_skutocna": 0.3496
+    },
+    {
+      "subor": "img_06_427199900_00007_0.jpg",
+      "skutocna": "rolled_pit",
+      "predikovana": "crease",
+      "istota_pred": 0.5973,
+      "p_skutocna": 0.1074
+    },
+    {
+      "subor": "img_06_4406424500_00002_2.jpg",
+      "skutocna": "oil_spot",
+      "predikovana": "inclusion",
+      "istota_pred": 0.9506,
+      "p_skutocna": 0.0204
+    },
+    {
+      "subor": "img_06_4406562900_00002_1.jpg",
+      "skutocna": "crescent_gap",
+      "predikovana": "welding_line",
+      "istota_pred": 0.7691,
+      "p_skutocna": 0.0541
+    },
+    {
+      "subor": "img_06_4406562900_00002_2.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "welding_line",
+      "istota_pred": 0.8961,
+      "p_skutocna": 0.0018
+    },
+    {
+      "subor": "img_07_425391000_00291_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.8498,
+      "p_skutocna": 0.0535
+    },
+    {
+      "subor": "img_07_425502900_00052_1.jpg",
+      "skutocna": "welding_line",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.5349,
+      "p_skutocna": 0.4649
+    },
+    {
+      "subor": "img_07_425503000_00061_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.8747,
+      "p_skutocna": 0.0218
+    },
+    {
+      "subor": "img_07_425503100_00007_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.5558,
+      "p_skutocna": 0.0508
+    },
+    {
+      "subor": "img_07_425506100_00205_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "inclusion",
+      "istota_pred": 0.9829,
+      "p_skutocna": 0.0154
+    },
+    {
+      "subor": "img_07_4403743900_00001_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.4741,
+      "p_skutocna": 0.0939
+    },
+    {
+      "subor": "img_07_4406562900_00008_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.9966,
+      "p_skutocna": 0.0001
+    },
+    {
+      "subor": "img_07_4406562900_00008_1.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.9994,
+      "p_skutocna": 0.0003
+    },
+    {
+      "subor": "img_07_4406562900_00008_2.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "silk_spot",
+      "istota_pred": 1.0,
+      "p_skutocna": 0.0
+    },
+    {
+      "subor": "img_07_4406562900_00008_3.jpg",
+      "skutocna": "inclusion",
+      "predikovana": "water_spot",
+      "istota_pred": 0.6704,
+      "p_skutocna": 0.0076
+    },
+    {
+      "subor": "img_08_425505100_00053_0.jpg",
+      "skutocna": "crescent_gap",
+      "predikovana": "welding_line",
+      "istota_pred": 0.6591,
+      "p_skutocna": 0.3396
+    },
+    {
+      "subor": "img_08_425506100_01053_1.jpg",
+      "skutocna": "oil_spot",
+      "predikovana": "inclusion",
+      "istota_pred": 0.9166,
+      "p_skutocna": 0.0753
+    },
+    {
+      "subor": "img_08_425506100_01058_0.jpg",
+      "skutocna": "oil_spot",
+      "predikovana": "inclusion",
+      "istota_pred": 0.6575,
+      "p_skutocna": 0.3302
+    },
+    {
+      "subor": "img_08_425506100_01058_1.jpg",
+      "skutocna": "oil_spot",
+      "predikovana": "inclusion",
+      "istota_pred": 0.8813,
+      "p_skutocna": 0.1003
+    },
+    {
+      "subor": "img_08_4402719200_00026_0.jpg",
+      "skutocna": "waist_folding",
+      "predikovana": "silk_spot",
+      "istota_pred": 0.7563,
+      "p_skutocna": 0.1234
+    },
+    {
+      "subor": "img_08_4403744200_01175_0.jpg",
+      "skutocna": "water_spot",
+      "predikovana": "crease",
+      "istota_pred": 0.3346,
+      "p_skutocna": 0.1094
+    }
+  ],
+  "hw": {
+    "chip": "Intel(R) Core(TM) Ultra 7 265K",
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "tensorflow": "2.22.0",
+    "gpu": [
+      "NVIDIA GeForce RTX 4080 SUPER"
+    ],
+    "colab": false
+  }
+}

@@ -1,5 +1,7 @@
 # Detekcia defektov – porovnanie metód hlbokého učenia
 
+> **Vetva `vysledky`** – okrem kódu obsahuje aj výsledky všetkých behov (priečinok `vysledky/`, bez natrénovaných modelov). Prehľad s tabuľkami a obrázkami je v [VYSLEDKY.md](VYSLEDKY.md).
+
 Odborná prax na Ústave robotiky a kybernetiky FEI STU v Bratislave – materiály k predmetu Hlboké neurónové siete.
 Autor: Bc. Patrik Marcinek, vedúci: Ing. Slavomír Kajan, PhD.
 

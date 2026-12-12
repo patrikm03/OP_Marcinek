@@ -1,0 +1,4 @@
+metóda,beh,vyhodnotenie,defekty pri učení,AUROC,presnosť,vyvážená presnosť,recall (defekt),špecificita,precision (defekt),F1 (defekt),FN,FP,parametre [mil.],tréning [min],inferencia [ms],prostredie,zdroj
+CNN,MobileNetV3Large,,3006,,0.9986,0.9981,1.0,0.9962,0.9978,0.9989,0,1,2.9983,1.16,1.89,Linux (NVIDIA GeForce RTX 4080 SUPER),vysledky
+autoenkóder,ae_img128_lat32_mse,mean_kalibracia,0,0.9988,0.9972,0.9962,1.0,0.9924,0.9956,0.9978,0,2,1.8432,0.9033,1.35,Linux (NVIDIA GeForce RTX 4080 SUPER),vysledky
+FCDD,VGG16_img224_s8_skutocne5,mean_kalibracia,150,0.9981,0.9944,0.9948,0.9934,0.9962,0.9978,0.9956,3,1,8.3729,0.095,2.92,Linux (NVIDIA GeForce RTX 4080 SUPER),vysledky

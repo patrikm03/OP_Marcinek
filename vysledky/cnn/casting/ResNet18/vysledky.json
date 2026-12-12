@@ -1,0 +1,137 @@
+{
+  "dataset": "CASTING",
+  "backbone": "ResNet18",
+  "run_tag": "",
+  "classes": [
+    "def_front",
+    "ok_front"
+  ],
+  "train": 5306,
+  "val": 1327,
+  "test": 715,
+  "split_counts": {
+    "test": {
+      "def_front": 453,
+      "ok_front": 262
+    },
+    "train": {
+      "def_front": 3758,
+      "ok_front": 2875
+    }
+  },
+  "class_weight": {
+    "def_front": 0.8826,
+    "ok_front": 1.1535
+  },
+  "config": {
+    "img_size": 224,
+    "batch": 32,
+    "epochs_head": 8,
+    "epochs_ft": 12,
+    "lr_head": 0.001,
+    "lr_ft": 0.0001,
+    "ft_layers": 40,
+    "dropout": 0.3,
+    "patience": 4,
+    "aug_flip": true,
+    "aug_rotation": 0.05,
+    "aug_contrast": 0.1,
+    "class_weights": true,
+    "seed": 42,
+    "optimizer": "Adam",
+    "crop_margin": null,
+    "crop_min": null
+  },
+  "backbone_layers": 72,
+  "preprocessing": {
+    "scale": [
+      0.017124753831663668,
+      0.01750700280112045,
+      0.017429193899782133
+    ],
+    "offset": [
+      -2.1179039301310043,
+      -2.0357142857142856,
+      -1.8044444444444445
+    ]
+  },
+  "epochs_phase1": 8,
+  "epochs_total": 19,
+  "time_phase1_s": 25.3,
+  "time_phase2_s": 43.2,
+  "params_total": 11187138,
+  "params_trainable_ft": 10634242,
+  "accuracy": 0.9958,
+  "f1_macro": 0.9955,
+  "infer_ms_per_img": 0.95,
+  "classification_report": {
+    "def_front": {
+      "precision": 1.0,
+      "recall": 0.9933774834437086,
+      "f1-score": 0.9966777408637874,
+      "support": 453.0
+    },
+    "ok_front": {
+      "precision": 0.9886792452830189,
+      "recall": 1.0,
+      "f1-score": 0.9943074003795066,
+      "support": 262.0
+    },
+    "accuracy": 0.9958041958041958,
+    "macro avg": {
+      "precision": 0.9943396226415094,
+      "recall": 0.9966887417218543,
+      "f1-score": 0.995492570621647,
+      "support": 715.0
+    },
+    "weighted avg": {
+      "precision": 0.9958516954743369,
+      "recall": 0.9958041958041958,
+      "f1-score": 0.9958091685464705,
+      "support": 715.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      450,
+      3
+    ],
+    [
+      0,
+      262
+    ]
+  ],
+  "misclassified": [
+    {
+      "subor": "cast_def_0_1591.jpeg",
+      "skutocna": "def_front",
+      "predikovana": "ok_front",
+      "istota_pred": 0.9143,
+      "p_skutocna": 0.0857
+    },
+    {
+      "subor": "cast_def_0_150.jpeg",
+      "skutocna": "def_front",
+      "predikovana": "ok_front",
+      "istota_pred": 0.9784,
+      "p_skutocna": 0.0216
+    },
+    {
+      "subor": "cast_def_0_1614.jpeg",
+      "skutocna": "def_front",
+      "predikovana": "ok_front",
+      "istota_pred": 0.6264,
+      "p_skutocna": 0.3736
+    }
+  ],
+  "hw": {
+    "chip": "Intel(R) Core(TM) Ultra 7 265K",
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "tensorflow": "2.22.0",
+    "gpu": [
+      "NVIDIA GeForce RTX 4080 SUPER"
+    ],
+    "colab": false
+  }
+}

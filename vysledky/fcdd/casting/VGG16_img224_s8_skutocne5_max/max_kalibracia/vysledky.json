@@ -1,0 +1,84 @@
+{
+  "dataset": "CASTING",
+  "method": "fcdd",
+  "run": "VGG16_img224_s8_skutocne5_max",
+  "run_tag": "max",
+  "eval": "max_kalibracia",
+  "counts": {
+    "train_ok": 2587,
+    "train_def": 150,
+    "calib_ok": 288,
+    "calib_def": 752,
+    "test_ok": 262,
+    "test_def": 453
+  },
+  "config": {
+    "backbone": "VGG16",
+    "feature_stride": 8,
+    "img_size": 224,
+    "head_filters": 128,
+    "ft_layers": 0,
+    "anomalies": "skutocne",
+    "train_defects": 0.05,
+    "anomaly_share": 0.5,
+    "epochs_max": 20,
+    "batch": 32,
+    "lr": 0.001,
+    "patience": 5,
+    "aug_flip": true,
+    "val_fraction": 0.1,
+    "calib_defects": 0.2,
+    "seed": 42,
+    "score": "max",
+    "threshold_method": "kalibracia",
+    "percentile": 99
+  },
+  "feature_layer": "block4_conv3",
+  "map_size": [
+    28,
+    28
+  ],
+  "preprocessing": {
+    "flip_channels": true,
+    "offset": [
+      -103.939,
+      -116.779,
+      -123.68
+    ]
+  },
+  "epochs": 7,
+  "time_train_s": 26.4,
+  "params_total": 8372929,
+  "params_trainable": 737665,
+  "threshold": 61.011253356933594,
+  "threshold_used": "kalibracia",
+  "calib_balanced_acc": 0.9886968085106382,
+  "auroc": 0.9986,
+  "accuracy": 0.9818,
+  "balanced_accuracy": 0.9848,
+  "precision": 0.9977,
+  "recall": 0.9735,
+  "f1": 0.9855,
+  "specificity": 0.9962,
+  "confusion_matrix": [
+    [
+      261,
+      1
+    ],
+    [
+      12,
+      441
+    ]
+  ],
+  "infer_ms_per_img": 2.93,
+  "hw": {
+    "chip": "Intel(R) Core(TM) Ultra 7 265K",
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "tensorflow": "2.22.0",
+    "gpu": [
+      "NVIDIA GeForce RTX 4080 SUPER"
+    ],
+    "colab": false
+  }
+}

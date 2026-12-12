@@ -1,6 +1,7 @@
-# dáta a výsledky – veľké, dajú sa kedykoľvek vygenerovať znova
+# dáta, modely a iné priečinky s výsledkami – veľké, dajú sa kedykoľvek vygenerovať znova
+# (vo vetve vysledky sa ukladá priečinok vysledky/ bez modelov)
 data.nosync/
-vysledky*/
+vysledky_*/
 *.keras
 *.zip
 
