@@ -42,7 +42,7 @@ jupyter lab
 ```
 
 - **Mac s Apple Silicon** – GPU cez `tensorflow-metal` (TensorFlow 2.18.1).
-- **Windows s NVIDIA GPU** – TensorFlow používa GPU len vo WSL2 (`pip install "tensorflow[and-cuda]"`), priamo vo Windows beží na CPU.
+- **Windows s NVIDIA GPU** – TensorFlow používa GPU len vo WSL2, priamo vo Windows beží na CPU. Inštalácia je v návode [WINDOWS.md](WINDOWS.md) (skript `setup_wsl.sh`).
 - **Linux s NVIDIA GPU** – `pip install -r requirements.txt` nainštaluje TensorFlow s podporou CUDA.
 
 ### Z príkazového riadka (bez úpravy notebooku)
@@ -53,13 +53,13 @@ python spusti.py 03_fcdd ANOMALIES=synteticke
 python spusti.py 01_cnn DATASET=GC10 BACKBONE=ResNet18
 ```
 
-Vykonaný notebook aj s výstupmi sa uloží do `vysledky/notebooky/`. Všetky behy použité vo výsledkoch spustí naraz `sh vsetky_behy.sh` – na Macu najlepšie `caffeinate -i sh vsetky_behy.sh`, aby počítač počas behu nezaspal.
+Vykonaný notebook aj s výstupmi sa uloží do `vysledky/notebooky/`. Všetky behy použité vo výsledkoch spustí naraz `bash vsetky_behy.sh` – skript sám aktivuje prostredie `~/venvs/op` a výpis uloží aj do `behy.log`. Na Macu najlepšie `caffeinate -i bash vsetky_behy.sh`, aby počítač počas behu nezaspal.
 
 Výsledky sa ukladajú do priečinka `vysledky/` – pri CNN do `vysledky/cnn/<dataset>/<backbone>/` (model, metriky, grafy, Grad-CAM), pri autoenkóderi a FCDD do `vysledky/autoenkoder/casting/<beh>/` a `vysledky/fcdd/casting/<beh>/` (model a pre každé vyhodnotenie podpriečinok s metrikami a grafmi). Posledná bunka každého notebooku porovná všetky doterajšie behy v tabuľke. Notebook `04_porovnanie.ipynb` spojí výsledky všetkých metód – výsledky z Colabu (`vysledky.zip`) stačí skopírovať vedľa notebookov, netreba ich rozbaľovať.
 
 ## Postup od nuly – ako získať všetky výsledky
 
-Na gite je iba kód. Výsledky (`vysledky/`, `*.zip`) sú v `.gitignore` a dajú sa kedykoľvek vygenerovať znova.
+Na gite je iba kód. Výsledky (`vysledky/`, `*.zip`) sú v `.gitignore` a dajú sa kedykoľvek vygenerovať znova. Najrýchlejšie je spustiť všetky behy naraz príkazom `bash vsetky_behy.sh` (pozri vyššie), postup po jednom:
 
 0. **Príprava.** Notebooky spusti v Colabe alebo si priprav prostredie podľa časti [Spustenie](#spustenie) (lokálne najprv `git clone https://github.com/patrikm03/OP_Marcinek.git`). Všetky behy rob na jednom prostredí, ideálne v Colabe – inak sa nedajú porovnávať časy trénovania a výsledky sa medzi Macom a Colabom mierne líšia.
    - V každom notebooku meníš **iba bunku *Nastavenia*** a potom dáš **Run all**. Jeden beh = jedna kombinácia nastavení.
@@ -84,30 +84,28 @@ Na gite je iba kód. Výsledky (`vysledky/`, `*.zip`) sú v `.gitignore` a dajú
 
 ## Výsledky
 
-Behy s predvoleným nastavením notebookov (seed 42). Prebehli v Google Colabe (GPU Tesla T4) a na MacBooku Air M4, preto časy trénovania nie sú medzi prostrediami priamo porovnateľné.
+Všetkých 29 behov (15× CNN, 7× autoenkóder, 7× FCDD) prebehlo s rovnakým kódom na jednom počítači: NVIDIA GeForce RTX 4080 SUPER (16 GB), Windows + WSL2 (Ubuntu 24.04), TensorFlow 2.22, seed 42, príkazom `bash vsetky_behy.sh`. Podrobný opis všetkých behov, obrázky a vykonané notebooky sú vo vetve [`vysledky`](https://github.com/patrikm03/OP_Marcinek/blob/vysledky/VYSLEDKY.md).
 
 ### CASTING – porovnanie metód
 
-Testovacia množina 715 snímok (262 OK, 453 defektov).
+Testovacia množina 715 snímok (262 OK, 453 defektov), pri každej metóde najlepší beh.
 
 | metóda | model | označené defekty pri učení | presnosť | F1 (defekt) | AUROC | prehliadnuté defekty | falošné poplachy | trénovanie |
 |---|---|---|---|---|---|---|---|---|
-| CNN | ResNet18 | 3 006 | 99,72 % | 0,9978 | – | 2 | 0 | 4,6 min (Colab) |
-| autoenkóder | latentný priestor 128, MSE | 0 | 98,74 % | 0,9900 | 0,9991 | 8 | 1 | 2,3 min (Colab) |
-| FCDD | VGG16, 150 skutočných defektov | 150 | 99,30 % | 0,9945 | 0,9966 | 3 | 2 | 6,0 min (Mac) |
+| CNN | MobileNetV3Large | 3 006 | 99,86 % | 0,9989 | – | 0 | 1 | 1,2 min |
+| autoenkóder | latentný priestor 32 | 0 | 99,72 % | 0,9978 | 0,9988 | 0 | 2 | 0,9 min |
+| FCDD | VGG16, 150 skutočných defektov | 150 | 99,44 % | 0,9956 | 0,9981 | 3 | 1 | 0,1 min |
 
-CNN sa učí na tisícoch označených defektov, autoenkóder bez jediného defektu a FCDD so 150 – a všetky tri robia na testovacej množine len jednotky chýb. Všetky vedia ukázať aj to, kde na snímke je defekt: CNN cez Grad-CAM, autoenkóder cez mapu chyby rekonštrukcie a FCDD priamo cez mapu anomálie.
+Všetky tri metódy robia na CASTING-u len 1 až 4 chyby, hoci CNN sa učí na 3 006 označených defektoch, FCDD na 150 a autoenkóder iba na bezchybných snímkach. Autoenkóder a FCDD však nastavujú prah na kalibračnej množine, v ktorej sú aj defekty (288 OK + 752 defektov). Všetky tri vedia ukázať, kde na snímke je defekt: CNN cez Grad-CAM, autoenkóder cez mapu chyby rekonštrukcie a FCDD priamo cez mapu anomálie. Výsledok silno závisí od nastavenia – napr. FCDD iba so syntetickými anomáliami alebo autoenkóder s prahom z percentilu urobia vyše 100 chýb (pozri vetvu `vysledky`). Časy trénovania ber len orientačne – ten istý tréning FCDD trval raz 6 s a pri opakovaní 26 s.
 
-### CNN – porovnanie backbonov na datasete NEU
+### CNN – presnosť backbonov
 
-Testovacia množina 360 snímok (6 tried defektov).
-
-| backbone | presnosť | chybne zaradené | parametre | trénovanie |
+| backbone | NEU (360 snímok) | GC10 (713 výrezov) | CASTING (715 snímok) | parametre |
 |---|---|---|---|---|
-| MobileNetV3Large | 100 % (Colab) / 98,33 % (Mac) | 0 / 6 | 3,0 mil. | 1,4 min (Colab) / 2,1 min (Mac) |
-| ResNet50 | 99,72 % | 1 | 23,6 mil. | 5,6 min (Mac) |
-| MobileNetV2 | 99,44 % | 2 | 2,3 mil. | 3,4 min (Mac) |
-| ResNet18 | 99,17 % | 3 | 11,2 mil. | 1,3 min (Colab) |
-| EfficientNetV2B0 | 98,89 % | 4 | 5,9 mil. | 2,7 min (Mac) |
+| EfficientNetV2B0 | 99,72 % | 89,20 % | 99,58 % | 5,9 mil. |
+| ResNet18 | 97,50 % | 86,40 % | 99,58 % | 11,2 mil. |
+| ResNet50 | 96,67 % | 88,92 % | 99,58 % | 23,6 mil. |
+| MobileNetV2 | 99,72 % | 86,96 % | 99,72 % | 2,3 mil. |
+| MobileNetV3Large | 99,17 % | 88,50 % | 99,86 % | 3,0 mil. |
 
-Rozdiely medzi sieťami sú len niekoľko snímok, čo je porovnateľné s vplyvom náhody. MobileNetV3Large s rovnakým nastavením aj seedom dosiahol v Colabe 100 % a na Macu 98,33 % – iná verzia TensorFlow a iný hardvér stačia na rozdiel niekoľkých snímok. Väčšina chýb pripadá na slabo kontrastné inklúzie, ktoré zle zaraďujú viaceré siete.
+NEU a CASTING sú pre CNN ľahké – rozdiely medzi sieťami sú len niekoľko snímok a na inom počítači či s inou verziou TensorFlow vychádzajú trochu inak. GC10 je výrazne ťažší (10 tried, niektoré majú len málo snímok), presnosť je 86–89 %.

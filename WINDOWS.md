@@ -13,7 +13,7 @@ Pri chybe s virtualizáciou zapni v BIOSe Intel VT-x.
 
 ## 2. Ubuntu (raz)
 
-    git clone -b windows-test https://github.com/patrikm03/OP_Marcinek.git ~/OP_Marcinek
+    git clone https://github.com/patrikm03/OP_Marcinek.git ~/OP_Marcinek
     bash ~/OP_Marcinek/setup_wsl.sh
 
 ## 3. Používanie
